@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ToToNoeBun（トトノエブン）</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>ToToNoeBun<span class="yomi">トトノエブン</span></h1>
+    <p class="sub">〜 伝わる文章へ、一瞬で整える 〜</p>
+  </div>
+  <button id="settingsBtn" class="settingsbtn" type="button" aria-expanded="false" aria-controls="settings">⚙ 設定</button>
+</header>
+
+<main>
+  <section id="settings" class="card settings" aria-label="設定" hidden>
+    <h2>⚙ 設定（AIリライトで使う API キー）</h2>
+    <label for="apiKey">API キー</label>
+    <div class="keyrow">
+      <input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="ここに API キーを貼り付けて「保存」を押す">
+      <button id="keySave" class="small" type="button">保存</button>
+      <button id="keyDelete" class="small" type="button">削除</button>
+    </div>
+    <p id="keyStatus" class="keystatus" role="status" aria-live="polite"></p>
+    <ul class="notes">
+      <li>キーは、このパソコンのこのブラウザの中にだけ保存します（プログラムのファイルには書き込みません）。他の人に教えたり、チャットに貼ったりしないでください。</li>
+      <li>キーは Anthropic のコンソール（API の管理画面）で作ります。使った分だけ料金がかかるので、コンソール側で月の使える上限額を決めておくと安心です。</li>
+      <li>共用のパソコンでは、使い終わったら「削除」を押してください。</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-label="送り先">
+    <h2>送り先を選ぶ</h2>
+    <div id="modes" class="types" role="group"></div>
+    <p id="modeNote" class="modenote" hidden>※ 社外メール用では、件名の【ご依頼】など・宛名・挨拶・名乗り・結びが自動で付きます。敬語の自動補正は、「〜してください」「お願いします」「〜してほしい」「〜したいです」など決まった言い回しだけです。メーラーに貼る前に、必ず読み返してください。</p>
+  </section>
+
+  <section class="card rewrite" aria-label="下書きからリライト">
+    <h2>✨ 下書きからリライト（AI）</h2>
+    <p class="lead">メモや下書きをそのまま貼り付けて、［AIでリライトする］を押すと、AI が種類を選び、下の枠を埋めます。API キーを設定していないときは、下の「見本」3つだけをデモで体験できます（AI は使いません）。</p>
+    <div class="samples" role="group" aria-label="見本を試す">
+      <span class="sampleslabel">見本を試す：</span>
+      <span id="samples"></span>
+    </div>
+    <label for="draft">メモや下書きをそのまま貼り付けてください</label>
+    <textarea id="draft" rows="4" placeholder="例：明日急用で休むので、フィルター清掃はAさんがブラッシング、Bさんが洗浄でやってください。始業前までに終わらせて"></textarea>
+    <p class="privacy">※ API キーを設定して使うときは、貼り付けた文章が AI（Anthropic 社）のサーバーへ送られます（デモ動作では送られません）。社外秘の内容・個人情報・パスワードは書かないでください。</p>
+    <div class="row spaced">
+      <button id="rewriteBtn" class="primary" type="button">AIでリライトする</button>
+      <button id="undoBtn" class="small" type="button" hidden>リライト前に戻す</button>
+    </div>
+    <p id="rewriteMsg" class="rewritemsg" role="status" aria-live="polite"></p>
+    <p id="demoNote" class="demonote" hidden>※現在はコンクール用のデモ動作です。本番キーを設定すると、自由な文章のリライトが有効になります。</p>
+  </section>
+
+  <section class="card" aria-label="文章の種類">
+    <h2>① 文章の種類を選ぶ</h2>
+    <div id="types" class="types" role="group"></div>
+  </section>
+
+  <div class="cols">
+    <section class="card" aria-label="入力">
+      <h2>② 枠を埋める</h2>
+      <p class="lead">上から順に答えるだけで、右側に文章が自動でできあがります。</p>
+
+      <div id="form"></div>
+
+      <div class="row spaced">
+        <span id="countLabel" class="label">タイトルの文字数</span>
+        <span id="counter" class="counter">0 / 30</span>
+      </div>
+      <ul id="titleChecks" class="checks"></ul>
+      <ul id="bodyChecks" class="checks"></ul>
+    </section>
+
+    <section class="card" aria-label="完成文">
+      <div class="row">
+        <h2>③ 完成した文章</h2>
+        <button id="copy" class="copy" type="button">ワンクリックでコピー</button>
+      </div>
+      <pre id="preview" class="preview"></pre>
+      <p id="copyMsg" class="copymsg" role="status" aria-live="polite"></p>
+    </section>
+  </div>
+</main>
+
+<script src="checks.js"></script>
+<script src="ai.js"></script>
+<script src="demo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
