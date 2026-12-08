@@ -55,6 +55,13 @@ body {
 .rewritemsg { min-height: 1.4em; margin: 8px 0 0; font-size: 14px; color: var(--ok); }
 .rewritemsg.err { color: var(--ng); }
 .rewritemsg.warn { color: var(--warn); }
+/* 完成文の場所の案内（デプロイナウ版で追加） */
+.doneguide { display: block; width: 100%; margin: 8px 0 0; padding: 10px 12px; border: 2px solid var(--ok); border-radius: 8px; background: #eaf6ee; color: var(--ok); font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
+.doneguide[hidden] { display: none; }
+.doneguide:hover { background: #dff0e5; }
+@keyframes resultflash { 0% { box-shadow: 0 0 0 4px var(--ok); } 100% { box-shadow: 0 0 0 0 transparent; } }
+.card.flash { animation: resultflash 1.8s ease-out; }
+.card.done { outline: 3px solid var(--ok); outline-offset: 0; }
 .top h1 { margin: 0; font-size: 22px; letter-spacing: .05em; }
 .top .sub { margin: 2px 0 0; font-size: 13px; opacity: .85; }
 .top .yomi { margin-left: 10px; font-size: 13px; font-weight: 400; letter-spacing: .1em; opacity: .75; }

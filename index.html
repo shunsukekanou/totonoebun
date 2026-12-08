@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ToToNoeBun（トトノエブン）</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261208c">
 </head>
 <body>
 <header class="top">
@@ -53,16 +53,18 @@
       <button id="undoBtn" class="small" type="button" hidden>リライト前に戻す</button>
     </div>
     <p id="rewriteMsg" class="rewritemsg" role="status" aria-live="polite"></p>
+    <button id="doneGuide" class="doneguide" type="button" hidden>▼ 下に続きます：①種類が合っているか確認 → ②枠を確認 → ③完成した文章をコピー（押すと③へ移動します）</button>
     <p id="demoNote" class="demonote" hidden>※現在はコンクール用のデモ動作です。本番キーを設定すると、自由な文章のリライトが有効になります。</p>
   </section>
 
-  <section class="card" aria-label="文章の種類">
+  <section id="typeCard" class="card" aria-label="文章の種類">
     <h2>① 文章の種類を選ぶ</h2>
+    <p class="lead">「AIでリライトする」を押すと、内容に合わせて種類が自動で選ばれます。違うときは、下のボタンで手動で変更できます。</p>
     <div id="types" class="types" role="group"></div>
   </section>
 
   <div class="cols">
-    <section class="card" aria-label="入力">
+    <section id="inputCard" class="card" aria-label="入力">
       <h2>② 枠を埋める</h2>
       <p class="lead">上から順に答えるだけで、右側に文章が自動でできあがります。</p>
 
@@ -76,7 +78,7 @@
       <ul id="bodyChecks" class="checks"></ul>
     </section>
 
-    <section class="card" aria-label="完成文">
+    <section id="resultCard" class="card" aria-label="完成文">
       <div class="row">
         <h2>③ 完成した文章</h2>
         <button id="copy" class="copy" type="button">ワンクリックでコピー</button>
@@ -87,9 +89,9 @@
   </div>
 </main>
 
-<script src="checks.js"></script>
-<script src="ai.js"></script>
-<script src="demo.js"></script>
-<script src="app.js"></script>
+<script src="checks.js?v=20261208c"></script>
+<script src="ai.js?v=20261208c"></script>
+<script src="demo.js?v=20261208c"></script>
+<script src="app.js?v=20261208c"></script>
 </body>
 </html>

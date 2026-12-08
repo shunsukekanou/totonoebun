@@ -270,7 +270,30 @@
       '内容を確認し、必要なら直してください。' +
       (d.type ? '' : '（種類は読み取れなかったため、そのままにしています）') +
       (empty.length ? '「' + empty.join('」「') + '」は下書きに書かれていなかったため空です。' : ''), empty.length ? 'warn' : '');
+    $('doneGuide').hidden = false;
+    goToResult();
   }
+
+  // 完成文（③）の場所へ案内する（デプロイナウ版で追加）。下書き欄は変わらないので、完成文が下にあることを知らせる
+  // 順番（①種類 → ②枠 → ③完成文）が分かるよう、①の位置まで戻し、①→②→③の順に枠を光らせる。③は目立つ枠を残す
+  function flash(id) {
+    var c = $(id);
+    c.classList.remove('flash');
+    void c.offsetWidth;
+    c.classList.add('flash');
+  }
+  function goToResult() {
+    $('typeCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    flash('typeCard');
+    setTimeout(function () { flash('inputCard'); }, 900);
+    setTimeout(function () { flash('resultCard'); }, 1800);
+    $('resultCard').classList.add('done');
+  }
+  // 案内ボタンを押したときは、③へ直接移動する
+  $('doneGuide').addEventListener('click', function () {
+    $('resultCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    flash('resultCard');
+  });
 
   // 見本ボタン：押すと下書き欄に見本のメモが入る。送り先（チャット／メール）に合わせて、ボタンと入るメモが切り替わる
   var samplesEl = $('samples');
@@ -296,6 +319,8 @@
     if (busy) return;
     var draft = $('draft').value;
     setMsg('', '');
+    $('doneGuide').hidden = true;
+    $('resultCard').classList.remove('done');
     if (!draft.trim()) {
       setMsg('下書きが空です。「見本を試す」のボタンを押すか、メモを貼り付けてください。', 'err');
       return;
@@ -336,6 +361,8 @@
     values = b.values;
     before = null;
     $('undoBtn').hidden = true;
+    $('doneGuide').hidden = true;
+    $('resultCard').classList.remove('done');
     setType(b.current);
     setMsg('リライト前の状態に戻しました。', '');
   });
